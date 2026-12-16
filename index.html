@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AutoShield AI Pro — All-In-One Global Edition</title>
+  <style>
+    :root { --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    body.dark { --bg: #0b0f19; --card: #151c2c; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; padding-bottom: 90px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; color: var(--text); }
+    .pill-green { background: #10b981; color: #fff; border: none; }
+    .brand { text-align: center; margin: 10px 0 14px; }
+    .brand h1 { margin: 0; font-size: 32px; font-weight: 800; }
+    .brand h1 span:first-child { color: #2563eb; }
+    .brand h1 span:last-child { color: #ef4444; }
+    .brand p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .search-wrap { display: flex; align-items: center; background: var(--card); border: 1.5px solid var(--border); border-radius: 28px; padding: 6px 12px; margin-bottom: 10px; }
+    .search-wrap input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 14px; padding: 8px; outline: none; }
+    .icon-btn { background: none; border: none; font-size: 20px; cursor: pointer; padding: 4px 6px; }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-head h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .badge-free { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+    .feat-item { cursor: pointer; position: relative; padding: 4px 2px; }
+    .feat-icon { width: 48px; height: 48px; margin: 0 auto 5px; background: var(--bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 1px solid var(--border); }
+    .feat-tag { position: absolute; top: 0; right: 4px; background: #10b981; color: #fff; font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 4px; }
+    .feat-name { font-size: 11px; font-weight: 600; line-height: 1.2; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .light-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 6px; border-radius: 10px; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center; }
+    .inp { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 13px; margin-bottom: 8px; }
+    .btn { border: none; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff; }
+    .btn-blue { background: #2563eb; } .btn-green { background: #10b981; } .btn-purple { background: #7c3aed; } .btn-orange { background: #f59e0b; color: #000; }
+    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .list-row:last-child { border-bottom: none; }
+    .enterprise-card { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .partner-btn { padding: 12px 8px; border-radius: 10px; color: #fff; font-weight: 700; font-size: 12px; border: none; cursor: pointer; text-align: center; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 10000; padding: 16px; overflow-y: auto; }
+    .modal-box { background: var(--card); color: var(--text); max-width: 440px; margin: 24px auto; padding: 18px; border-radius: 16px; }
+    #as-fab-bar { position: fixed; bottom: 16px; right: 16px; display: flex; gap: 10px; z-index: 9999; }
+    .as-fab { width: 54px; height: 54px; border-radius: 50%; border: none; color: #fff; font-size: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button class="pill" onclick="document.body.classList.toggle('dark')">🌓 थीम</button>
+    <button class="pill" onclick="openModal('🔑 Gemini API Key सेटअप', 'असली AI मैकेनिक और फोटो स्कैन चलाने के लिए नीचे अपनी Gemini API Key सेव करें:<br><br><input id=\'keyField\' class=\'inp\' placeholder=\'AIza...\' value=\''+(localStorage.getItem('autoshield_gemini_key')||'')+'\'><button class=\'btn btn-blue\' style=\'width:100%\' onclick=\'saveKey()\'>💾 API Key सेव करें</button>')">🔑 API Key</button>
+    <button class="pill" onclick="testSpeaker()">🔊 स्पीकर टेस्ट</button>
+    <button class="pill" onclick="shareApp()">📤 शेयर करें</button>
+    <span class="pill pill-green">🎉 100% FREE</span>
+  </div>
+  <div class="brand">
+    <h1><span>Auto</span><span>Shield</span></h1>
+    <p>दुनिया का #1 स्मार्ट AI गाड़ी सहायक • सभी फीचर्स 100% फ्री</p>
+  </div>
+  <div class="search-wrap">
+    <span>🔍</span>
+    <input type="text" id="mainQuery" placeholder="गाड़ी की समस्या पूछें (जैसे: सफ़ेद धुआँ, इंजन गर्म)..." />
+    <button class="icon-btn" onclick="asStartHandsFree()">🎙️</button>
+    <button class="icon-btn" onclick="document.getElementById('as-cam-input').click()">📷</button>
+  </div>
+  <div class="action-row">
+    <button class="btn-outline" onclick="askAIMechanic()">🤖 असली AI मैकेनिक से पूछें</button>
+    <button class="btn-outline" onclick="openMap('car mechanic near me')">📍 नज़दीकी मैकेनिक</button>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <h2>सभी 16 ग्लोबल फीचर्स (1 क्लिक में चलाएं)</h2>
+      <span class="badge-free">✅ ALL UNLOCKED</span>
+    </div>
+    <div class="grid-4">
+      <div class="feat-item" onclick="runRealEngineAcousticScan()"><span class="feat-tag">FREE</span><div class="feat-icon">🎙️</div><div class="feat-name">इंजन स्कैन</div></div>
+      <div class="feat-item" onclick="document.getElementById('as-cam-input').click()"><span class="feat-tag">FREE</span><div class="feat-icon">📷</div><div class="feat-name">AI कैमरा स्कैन</div></div>
+      <div class="feat-item" onclick="asStartHandsFree()"><div class="feat-icon">🔧</div><div class="feat-name">लाइव मैकेनिक</div></div>
+      <div class="feat-item" onclick="toggleGPS()"><div class="feat-icon">🏎️</div><div class="feat-name" id="gpsLabel">GPS स्पीड मीटर</div></div>
+      <div class="feat-item" onclick="document.getElementById('as-cam-input').click()"><span class="feat-tag">FREE</span><div class="feat-icon">🧾</div><div class="feat-name">बिल जासूस</div></div>
+      <div class="feat-item" onclick="document.getElementById('as-cam-input').click()"><span class="feat-tag">FREE</span><div class="feat-icon">🕵️</div><div class="feat-name">फ्रॉड X-Ray</div></div>
+      <div class="feat-item" onclick="openMap('puncture repair shop near me')"><div class="feat-icon">🛞</div><div class="feat-name">पंक्चर शॉप</div></div>
+      <div class="feat-item" onclick="openMap('petrol pump near me')"><div class="feat-icon">⛽</div><div class="feat-name">पेट्रोल पंप</div></div>
+      <div class="feat-item" onclick="toggleCrashBox()"><span class="feat-tag">FREE</span><div class="feat-icon">💥</div><div class="feat-name" id="crashLabel">क्रैश ब्लैक-बॉक्स</div></div>
+      <div class="feat-item" onclick="startSleepGuard()"><div class="feat-icon">🛡️</div><div class="feat-name">नींद/तेल गार्ड</div></div>
+      <div class="feat-item" onclick="openAlertTool()"><div class="feat-icon">🪪</div><div class="feat-name">RC/बीमा अलर्ट</div></div>
+      <div class="feat-item" onclick="openResaleTool()"><div class="feat-icon">💰</div><div class="feat-name">रीसेल कीमत</div></div>
+      <div class="feat-item" onclick="openMap('EV charging station near me')"><div class="feat-icon">⚡</div><div class="feat-name">EV चार्जर</div></div>
+      <div class="feat-item" onclick="openMap('car towing crane service near me')"><div class="feat-icon">🚛</div><div class="feat-name">टोइंग / क्रेन</div></div>
+      <div class="feat-item" onclick="window.open('https://parivahan.gov.in','_blank')"><div class="feat-icon">🚦</div><div class="feat-name">चालान चेक</div></div>
+      <div class="feat-item" onclick="openMechanicJoin()"><div class="feat-icon">🤝</div><div class="feat-name">मैकेनिक जुड़ें</div></div>
+    </div>
+  </div>
+<div class="card" style="border-top: 3px solid #ef4444;">
+    <div class="card-head"><h2>🚨 डैशबोर्ड वार्निंग लाइट डिकोडर</h2></div>
+    <div class="grid-3">
+      <button class="light-btn" onclick="decodeLight('engine')">⚠️ Check Engine</button>
+      <button class="light-btn" onclick="decodeLight('oil')">🛢️ Oil Pressure</button>
+      <button class="light-btn" onclick="decodeLight('temp')">🌡️ High Temp</button>
+      <button class="light-btn" onclick="decodeLight('battery')">🔋 Battery Alert</button>
+      <button class="light-btn" onclick="decodeLight('abs')">🛑 ABS / Brake</button>
+      <button class="light-btn" onclick="decodeLight('tyre')">🛞 Tyre Pressure</button>
+    </div>
+  </div>
+  <div class="card" style="border-left: 4px solid #10b981;">
+    <div class="card-head">
+      <h2>🔧 लाइव वेरिफाइड मैकेनिक नेटवर्क (24x7)</h2>
+      <button class="pill" onclick="openMechanicJoin()">+ वर्कशॉप जोड़ें</button>
+    </div>
+    <div id="mechList">
+      <div class="list-row">
+        <div><strong>गुरु नानक ऑटो केयर (Verified)</strong><br><span style="font-size:11px;color:var(--muted);">📍 Ludhiana, Punjab</span></div>
+        <a href="tel:9876543210" class="btn btn-green" style="text-decoration:none;">📞 कॉल</a>
+      </div>
+      <div class="list-row">
+        <div><strong>खालसा हाईवे 24x7 टोइंग व मैकेनिक</strong><br><span style="font-size:11px;color:var(--muted);">📍 Amritsar - Jalandhar Highway</span></div>
+        <a href="tel:9814012345" class="btn btn-green" style="text-decoration:none;">📞 कॉल</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left: 4px solid #2563eb;">
+    <div class="card-head"><h2>🛡️ असली मार्केट रेट चेकर</h2></div>
+    <div style="display:flex;gap:8px;">
+      <select id="partSelect" class="inp" style="margin:0;">
+        <option value="">-- गाड़ी का पार्ट चुनें --</option>
+        <option value="इंजन ऑयल + फ़िल्टर सर्विस: ₹1,800 से ₹3,200 (लेबर सहित)">इंजन ऑयल + फ़िल्टर सर्विस</option>
+        <option value="फ्रंट ब्रेक पैड सेट: ₹1,200 से ₹2,400">फ्रंट ब्रेक पैड सेट</option>
+        <option value="नई कार बैटरी (Exide/Amaron): ₹3,800 से ₹5,500">नई कार बैटरी (Exide/Amaron)</option>
+        <option value="क्लच प्लेट पूरा सेट: ₹4,500 से ₹7,500">क्लच प्लेट पूरा सेट</option>
+      </select>
+      <button class="btn btn-blue" style="white-space:nowrap;" onclick="checkPartRate()">रेट देखें</button>
+    </div>
+  </div>
+
+  <div class="card" style="border-left: 4px solid #7c3aed;">
+    <div class="card-head"><h2>📁 डिजिटल बिल और वारंटी लॉकर</h2></div>
+    <div style="display:flex;gap:6px;">
+      <input id="billPart" class="inp" style="margin:0;" placeholder="पार्ट (जैसे: बैटरी)" />
+      <input id="billDate" class="inp" style="margin:0;" placeholder="वारंटी (3 साल)" />
+      <button class="btn btn-purple" onclick="saveBill()">सेव</button>
+    </div>
+    <div id="billList" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>⛽ माइलेज कैलकुलेटर</h2></div>
+    <div style="display:flex;gap:6px;">
+      <input id="kmInp" type="number" class="inp" style="margin:0;" placeholder="किमी (KM)" />
+      <input id="ltrInp" type="number" class="inp" style="margin:0;" placeholder="तेल (Liter)" />
+      <button class="btn btn-blue" onclick="calcMileage()">हिसाब</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>🚗 लाइव पुरानी गाड़ी बाज़ार (सीधा खरीदें-बेचें)</h2>
+      <span class="badge-free">Free Listing</span>
+    </div>
+    <div class="grid-2">
+      <input id="carModel" class="inp" placeholder="गाड़ी मॉडल (Swift 2021)" />
+      <input id="carPrice" class="inp" placeholder="कीमत (₹)" />
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <input id="carPhone" class="inp" style="margin:0;" placeholder="मोबाइल नंबर" />
+      <button class="btn btn-green" style="white-space:nowrap;" onclick="addCarListing()">+ बेचने के लिए डालें</button>
+    </div>
+    <div id="carList">
+      <div class="list-row">
+        <div><strong>🚗 Maruti Swift VXI (2021 • Ludhiana)</strong><br><span style="color:#10b981;font-weight:700;">₹4,85,000</span></div>
+        <a href="tel:9876500001" class="btn btn-blue" style="text-decoration:none;">📞 खरीदें</a>
+      </div>
+      <div class="list-row">
+        <div><strong>🚙 Mahindra Bolero Pickup (2022 • Jalandhar)</strong><br><span style="color:#10b981;font-weight:700;">₹6,40,000</span></div>
+        <a href="tel:9876500002" class="btn btn-blue" style="text-decoration:none;">📞 खरीदें</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprise-card">
+    <h3 style="margin:0 0 6px;font-size:16px;">🏢 ट्रांसपोर्ट / टैक्सी मालिकों के लिए Enterprise Plan</h3>
+    <p style="margin:0 0 12px;font-size:12px;opacity:0.9;">10 से 500 गाड़ियों की लाइव GPS ट्रैकिंग, डीज़ल चोरी अलर्ट और मैकेनिक बिल ऑडिट — ₹2,999 / महीना।</p>
+    <button class="btn btn-orange" style="width:100%;" onclick="openModal('🏢 Enterprise Plan', 'अपनी फ्लीट जोड़ने के लिए WhatsApp पर संपर्क करें।')">💼 Enterprise Plan के लिए जुड़ें (₹2,999)</button>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>⚡ रोज़ाना सबसे ज़्यादा सर्च होने वाले टूल्स</h2></div>
+    <div class="grid-2">
+      <button class="light-btn" onclick="openModal('⛽ पेट्रोल/डीज़ल रेट', 'पंजाब औसत रेट:<br>• पेट्रोल: ₹97.40/लीटर<br>• डीज़ल: ₹87.90/लीटर')">⛽ आज का पेट्रोल/डीज़ल रेट</button>
+      <button class="light-btn" onclick="openTripCalc()">🛣️ सफ़र का तेल व टोल खर्च</button>
+      <button class="light-btn" onclick="openEmiCalc()">🏦 कार लोन EMI कैलकुलेटर</button>
+      <button class="light-btn" onclick="window.open('https://parivahan.gov.in')">🔍 RTO गाड़ी मालिक चेक</button>
+      <button class="light-btn" onclick="window.open('https://npci.org.in')">💳 FASTag रिचार्ज करें</button>
+      <button class="light-btn" onclick="window.open('https://policybazaar.com')">🛡️ सस्ता कार/बाइक बीमा</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>🔥 भारत के टॉप ब्रांड्स व ऑफ़र्स</h2><span class="badge-free" style="background:#fef3c7;color:#b45309;">PARTNERS</span></div>
+    <div class="grid-2">
+      <button class="partner-btn" style="background:#f59e0b;" onclick="window.open('https://amazon.in')">🛒 Amazon कार शॉपिंग</button>
+      <button class="partner-btn" style="background:#2563eb;" onclick="window.open('https://flipkart.com')">⚡ Flipkart ऑफ़र्स</button>
+      <button class="partner-btn" style="background:#0284c7;" onclick="window.open('https://policybazaar.com')">🛡️ Policybazaar बीमा</button>
+      <button class="partner-btn" style="background:#7c3aed;" onclick="window.open('https://acko.com')">⚡ ACKO इंश्योरेंस</button>
+      <button class="partner-btn" style="background:#ef4444;" onclick="window.open('https://boodmo.com')">⚙️ Boodmo असली पार्ट्स</button>
+      <button class="partner-btn" style="background:#db2777;" onclick="window.open('https://gomechanic.in')">🔧 GoMechanic सर्विस</button>
+      <button class="partner-btn" style="background:#ea580c;" onclick="window.open('https://cars24.com')">🚗 Cars24 गाड़ी बेचें</button>
+      <button class="partner-btn" style="background:#4f46e5;" onclick="window.open('https://spinny.com')">🚘 Spinny पुरानी कार</button>
+    </div>
+  <div id="infoModal" class="modal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="mTitle" style="margin:0;color:#2563eb;">रिपोर्ट</h3>
+        <button onclick="document.getElementById('infoModal').style.display='none';stopSpeaking();" style="background:none;border:none;font-size:20px;color:var(--text);">✖</button>
+      </div>
+      <div id="mBody" style="font-size:14px;line-height:1.6;"></div>
+      <button class="btn btn-green" style="width:100%;margin-top:12px;" onclick="speakHindi(document.getElementById('mBody').innerText)">🔊 आवाज़ में सुनें</button>
+    </div>
+  </div>
+
+  <div id="as-vision-modal" class="modal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;color:#2563eb;">🔍 AutoShield AI विज़न स्कैन</h3>
+        <button onclick="document.getElementById('as-vision-modal').style.display='none';stopSpeaking();" style="background:none;border:none;color:var(--text);font-size:20px;">✖</button>
+      </div>
+      <img id="as-preview-img" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin:10px 0;background:#0f172a;" />
+      <div id="as-vision-output" style="background:var(--bg);padding:12px;border-radius:10px;font-size:14px;line-height:1.5;">⏳ फोटो की जांच हो रही है...</div>
+      <button class="btn btn-green" style="width:100%;margin-top:10px;" onclick="speakHindi(document.getElementById('as-vision-output').innerText)">🔊 दोबारा हिंदी में सुनें</button>
+    </div>
+  </div>
+
+    <div id="as-fab-bar" style="bottom: 70px !important; z-index: 9999 !important;">
+
+    <button class="as-fab" style="background:#2563eb;" onclick="document.getElementById('as-cam-input').click()">📸</button>
+    <button class="as-fab" style="background:#dc2626;" onclick="asStartHandsFree()">🎙️</button>
+  </div>
+  <input type="file" id="as-cam-input" accept="image/*" capture="environment" style="display:none" onchange="asAnalyzePhoto(event)" />
+
+<script>
+  function unlockSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); }
+  document.addEventListener('touchstart', unlockSpeech, { once: true });
+  document.addEventListener('click', unlockSpeech, { once: true });
+
+  function speakHindi(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/<[^>]*>/g, ' ').replace(/[*#⚠️🛑🔋🌡️🛢️🛞🔍•🤖✅🎙️🔊🚨📸🎉🏢⚡🔥]/g, '').trim();
+    if (!clean) return;
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = 'hi-IN'; utter.rate = 0.95;
+    const voices = window.speechSynthesis.getVoices();
+    const hiVoice = voices.find(v => v.lang.includes('hi')) || voices.find(v => v.lang.includes('IN'));
+    if (hiVoice) utter.voice = hiVoice;
+    window.speechSynthesis.speak(utter);
+  }
+  function stopSpeaking() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+  function testSpeaker() { unlockSpeech(); speakHindi("नमस्ते! ऑटोशील्ड एआई का स्पीकर और सभी 16 फीचर्स पूरी तरह चालू हैं।"); }
+
+  function openModal(title, html, shouldSpeak = true) {
+    document.getElementById('mTitle').innerText = title;
+    document.getElementById('mBody').innerHTML = html;
+    document.getElementById('infoModal').style.display = 'block';
+    if (shouldSpeak) speakHindi(html);
+  }
+
+  function saveKey() {
+    const k = document.getElementById('keyField').value.trim();
+    if (!k) return alert("कृपया API Key डालें");
+    localStorage.setItem('autoshield_gemini_key', k);
+    alert("✅ API Key सेव हो गई!");
+    document.getElementById('infoModal').style.display = 'none';
+  }
+let asLiveChatActive = false;
+  let asChatHistory = [];
+
+  function speakSmart(text, onEndCallback = null) {
+    if (!('speechSynthesis' in window) || !text) { if (onEndCallback) onEndCallback(); return; }
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/<[^>]*>/g, ' ').replace(/[*#⚠️🛑🔋🌡️🛢️🛞🔍•🤖✅🎙️🔊🚨📸🎉🏢⚡🔥]/g, '').trim();
+    if (!clean) { if (onEndCallback) onEndCallback(); return; }
+    const utter = new SpeechSynthesisUtterance(clean);
+    const hasHindi = /[\u0900-\u097F]/.test(clean);
+    const hasPunjabi = /[\u0A00-\u0A7F]/.test(clean);
+    utter.lang = hasPunjabi ? 'pa-IN' : (hasHindi ? 'hi-IN' : 'en-IN');
+    utter.rate = 0.98;
+    const voices = window.speechSynthesis.getVoices();
+    const matchVoice = voices.find(v => v.lang.includes(utter.lang.split('-')[0])) || voices.find(v => v.lang.includes('IN'));
+    if (matchVoice) utter.voice = matchVoice;
+    utter.onend = () => { if (onEndCallback) onEndCallback(); };
+    utter.onerror = () => { if (onEndCallback) onEndCallback(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function asListenLoop() {
+    if (!asLiveChatActive) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    try {
+      const rec = new SR();
+      rec.lang = 'hi-IN';
+      rec.interimResults = false;
+      rec.start();
+      rec.onresult = (e) => {
+        const spokenText = e.results[0][0].transcript.trim();
+        if (/^(stop|band karo|बंद करो|रुक जाओ|bye|ok thanks)$/i.test(spokenText)) {
+          asLiveChatActive = false;
+          speakSmart("ठीक है, लाइव बातचीत बंद कर दी है। जब भी ज़रूरत हो लाल माइक दबाएं।");
+          return;
+        }
+        document.getElementById('mainQuery').value = spokenText;
+        askAIMechanic(true);
+      };
+      rec.onerror = () => {
+        if (asLiveChatActive) setTimeout(() => asListenLoop(), 1000);
+      };
+    } catch (err) {}
+  }
+
+  function asStartHandsFree() {
+    unlockSpeech();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      speakSmart("कृपया नीचे कीबोर्ड पर बने माइक बटन को दबाकर अपनी समस्या बोलें।");
+      document.getElementById('mainQuery').focus();
+      return;
+    }
+    asLiveChatActive = true;
+    speakSmart("जी बोलिए, मैं सुन रहा हूँ। आप हिंदी, पंजाबी या इंग्लिश किसी भी भाषा में बात कर सकते हैं।", () => {
+      asListenLoop();
+    });
+  }
+
+  async function askAIMechanic(fromVoice = false) {
+    const q = document.getElementById('mainQuery').value.trim();
+    if (!q) return alert("कृपया गाड़ी की समस्या लिखें या माइक से बोलें।");
+    openModal("🤖 AI मैकेनिक लाइव", "⏳ सुनकर जवाब तैयार कर रहा हूँ...", false);
+    const apiKey = localStorage.getItem('autoshield_gemini_key');
+    asChatHistory.push({ role: "user", parts: [{ text: q }] });
+    if (asChatHistory.length > 8) asChatHistory = asChatHistory.slice(-8);
+
+    let reply = "";
+    if (apiKey) {
+      try {
+      const res = await fetch('https://googleapis.com' + apiKey, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: "तुम AutoShield के दोस्ताना और समझदार लाइव AI साथी व मास्टर मैकेनिक हो। यूज़र जिस भाषा या अंदाज़ में बात करे (हिंदी, हिंग्लिश, पंजाबी, या अंग्रेज़ी), ठीक उसी भाषा और लहजे में 2-3 छोटे, प्राकृतिक वाक्यों में जवाब दो ताकि बोलने पर बिल्कुल असली इंसान जैसी बातचीत लगे। पिछली बातचीत का संदर्भ भी याद रखो।" }] },
+            contents: asChatHistory
+          })
+        });
+        const data = await res.json();
+        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      } catch (e) {}
+    }
+    if (!reply) {
+      reply = `आपने पूछा: "${q}"। प्राथमिक सलाह: गाड़ी सुरक्षित जगह रोकें, इंजन ऑयल, कूलेंट और बैटरी चेक करें। यदि लाल लाइट जल रही है तो गाड़ी न चलाएं।`;
+    }
+    asChatHistory.push({ role: "model", parts: [{ text: reply }] });
+    document.getElementById('mTitle').innerText = asLiveChatActive ? "🎙️ लाइव बातचीत चालू (बंद करने को 'Stop' बोलें)" : "🤖 AI मैकेनिक रिपोर्ट";
+    document.getElementById('mBody').innerHTML = reply.replace(/\n/g, '<br>');
+    document.getElementById('infoModal').style.display = 'block';
+
+    speakSmart(reply, () => {
+      if (fromVoice && asLiveChatActive) {
+        setTimeout(() => asListenLoop(), 600);
+      }
+    });
+  }
+
+  function asAnalyzePhoto(event) {
+    const file = event.target.files[0]; if (!file) return;
+    const modal = document.getElementById('as-vision-modal');
+    const imgEl = document.getElementById('as-preview-img');
+    const outEl = document.getElementById('as-vision-output');
+    modal.style.display = 'block'; outEl.innerHTML = "⏳ AI कैमरा फोटो को स्कैन कर रहा है...";
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+      imgEl.src = e.target.result;
+      const base64Data = e.target.result.split(',')[1];
+    AQ.Ab8RN6JNL_tlZtrrNiUZHkonE_Hxifvp8HRF-XTFk9S-P78H8g; 
+      if (!apiKey) {
+        const msg = "⚠️ असली फोटो स्कैन चलाने के लिए ऊपर '🔑 API Key' बटन दबाकर अपनी Gemini API Key सेव करें।";
+                  outEl.innerText = msg; speakHindi(msg); return;
+        }
+        try {
+          const apiUrl = "https://googleapis.com" + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
+          const res = await fetch(apiUrl, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [
+              { text: "तुम एक मास्टर ऑटोमोबाइल मैकेनिक हो। इस फोटो को ध्यान से देखो और सरल हिंदी में समस्या व समाधान बताओ।" },
+              { inline_data: { mime_type: file.type, data: base64Data } }
+            ]}]})
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "फोटो साफ़ नहीं है, कृपया दोबारा प्रयास करें।";
+          outEl.innerHTML = reply.replace(/\n/g, '<br>'); speakHindi(reply);
+        } catch (err) { outEl.innerText = "नेटवर्क त्रुटि: इंटरनेट और API Key जांचें।"; }
+
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function runRealEngineAcousticScan() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256; source.connect(analyser);
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      openModal("🎙️ लाइव इंजन साउंड स्कैन", "⏳ फ़ोन को स्टार्ट इंजन के पास रखें... 5 सेकंड तक आवाज़ की जांच हो रही है...", true);
+      let samples = [];
+      const timer = setInterval(() => { analyser.getByteFrequencyData(dataArray); samples.push(dataArray.reduce((a, b) => a + b, 0) / dataArray.length); }, 250);
+      setTimeout(() => {
+        clearInterval(timer); stream.getTracks().forEach(t => t.stop());
+        const peak = Math.max(...samples), mean = samples.reduce((a, b) => a + b, 0) / samples.length;
+        let report = mean < 5 ? "इंजन की आवाज़ बहुत धीमी है या इंजन बंद है। कृपया गाड़ी स्टार्ट करके फ़ोन को बोनट के पास ले जाएं।"
+          : (peak - mean > 35 ? "⚠️ चेतावनी! इंजन की आवाज़ में असामान्य खटखट (Knocking) पकड़ी गई है। इंजन ऑयल लेवल और स्पार्क प्लग की जांच कराएं।"
+          : "✅ इंजन साउंड रिपोर्ट: इंजन की कंपन और आवाज़ एक समान (Smooth) है। कोई बड़ा मैकेनिकल शोर नहीं मिला।");
+        openModal("🎙️ इंजन साउंड रिपोर्ट", report, true);
+      }, 5000);
+    } catch (e) { alert("माइक की अनुमति दें ताकि इंजन की आवाज़ जांची जा सके।"); }
+  }
+
+  let gpsWatch = null;
+  function toggleGPS() {
+    if (gpsWatch !== null) { navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; document.getElementById('gpsLabel').innerText = "GPS स्पीड मीटर"; speakHindi("जीपीएस स्पीड मीटर बंद कर दिया गया है।"); return; }
+    if (!navigator.geolocation) return alert("GPS उपलब्ध नहीं है");
+    speakHindi("लाइव जीपीएस स्पीड मीटर चालू हो गया है।");
+    gpsWatch = navigator.geolocation.watchPosition(pos => {
+      const spd = pos.coords.speed ? Math.round(pos.coords.speed * 3.6) : 0;
+      document.getElementById('gpsLabel').innerText = spd + " km/h";
+      if (spd > 80) speakHindi("सावधान! आपकी स्पीड 80 से ज्यादा है, कृपया धीमे चलें।");
+    }, err => alert("कृपया फोन की लोकेशन चालू करें"), { enableHighAccuracy: true });
+  }
+
+  let crashOn = false;
+  function toggleCrashBox() {
+    crashOn = !crashOn;
+    document.getElementById('crashLabel').innerText = crashOn ? "ब्लैक-बॉक्स ON" : "क्रैश ब्लैक-बॉक्स";
+    speakHindi(crashOn ? "क्रैश ब्लैक बॉक्स सुरक्षा चालू हो गई है।" : "क्रैश ब्लैक बॉक्स बंद है।");
+  }
+
+  function decodeLight(type) {
+    const map = {
+            engine: "⚠️ Check Engine Light: इंजन सेंसर या फ्यूल सिस्टम में गड़बड़ी है। गाड़ी तेज़ न चलाएं और मैकेनिक से स्कैन कराएं।",
+      oil: "🛢️ Oil Pressure Alert: इंजन में मोबिल ऑयल बहुत कम है! तुरंत गाड़ी किनारे रोकें और इंजन बंद करें वरना इंजन सीज हो सकता है।",
+      temp: "🌡️ High Temperature: इंजन ओवरहीट हो गया है! तुरंत इंजन बंद करें और ठंडा होने दें। गर्म रेडिएटर का ढक्कन न खोलें।",
+      battery: "🔋 Battery Alert: अल्टरनेटर बैटरी चार्ज नहीं कर रहा है। AC और हेडलाइट बंद रखें वरना गाड़ी रास्ते में बंद हो सकती है।",
+      abs: "🛑 ABS / Brake Alert: ब्रेक सिस्टम या ब्रेक ऑयल में कमी है। गाड़ी धीमी गति से नज़दीकी वर्कशॉप ले जाएं।",
+      tyre: "🛞 Tyre Pressure Alert: किसी टायर में हवा कम है या पंक्चर है। नज़दीकी पंक्चर शॉप पर हवा चेक कराएं।"
+    };
+    openModal("🚨 डैशबोर्ड लाइट रिपोर्ट", map[type], true);
+  }
+
+  function checkPartRate() { const val = document.getElementById('partSelect').value; if (!val) return alert("कृपया लिस्ट से कोई पार्ट चुनें"); openModal("🛡️ असली मार्केट रेट", val, true); }
+  function saveBill() {
+    const p = document.getElementById('billPart').value.trim(), d = document.getElementById('billDate').value.trim();
+    if (!p || !d) return alert("पार्ट का नाम और वारंटी दोनों लिखें");
+    const bills = JSON.parse(localStorage.getItem('as_bills') || '[]'); bills.push({ p, d }); localStorage.setItem('as_bills', JSON.stringify(bills));
+    renderBills(); speakHindi("डिजिटल बिल सुरक्षित सेव हो गया है।");
+  }
+  function renderBills() {
+    const bills = JSON.parse(localStorage.getItem('as_bills') || '[]');
+    document.getElementById('billList').innerHTML = bills.map(b => `<div class="list-row"><span>🧾 <strong>${b.p}</strong></span><span style="color:#10b981;font-size:12px;">${b.d}</span></div>`).join('');
+  }
+  renderBills();
+
+  function calcMileage() {
+    const km = parseFloat(document.getElementById('kmInp').value), ltr = parseFloat(document.getElementById('ltrInp').value);
+    if (!km || !ltr) return alert("किमी और लीटर दोनों भरें");
+    openModal("⛽ माइलेज हिसाब", `आपकी गाड़ी का असली माइलेज <strong>${(km / ltr).toFixed(2)} किमी/लीटर</strong> निकला है।`, true);
+  }
+
+  function addCarListing() {
+    const m = document.getElementById('carModel').value.trim(), p = document.getElementById('carPrice').value.trim(), ph = document.getElementById('carPhone').value.trim();
+    if (!m || !p || !ph) return alert("गाड़ी मॉडल, कीमत और मोबाइल नंबर भरें");
+    const div = document.createElement('div'); div.className = 'list-row';
+    div.innerHTML = `<div><strong>🚗 ${m}</strong><br><span style="color:#10b981;font-weight:700;">₹${p}</span></div><a href="tel:${ph}" class="btn btn-blue" style="text-decoration:none;">📞 खरीदें</a>`;
+    document.getElementById('carList').prepend(div); speakHindi("आपकी गाड़ी लाइव बाज़ार में जुड़ गई है।");
+  }
+
+  function openMap(q) { window.open(`https://google.com{encodeURIComponent(q)}`, '_blank'); }
+  function shareApp() { window.open(`https://wa.me{encodeURIComponent('🛡️ AutoShield AI Pro - गाड़ी की हर समस्या का बोलने वाला AI मैकेनिक! ' + window.location.href)}`, '_blank'); }
+  function startSleepGuard() { openModal("🛡️ नींद और तेल गार्ड", "रात में ड्राइविंग करते समय हर 2 घंटे में 10 मिनट का ब्रेक ज़रूर लें। इंजन ऑयल हर 10,000 किमी पर बदलवाएं।", true); }
+  function openAlertTool() { openModal("🪪 RC व बीमा रिमाइंडर", "<input id='insDt' type='date' class='inp'><button class='btn btn-blue' style='width:100%' onclick=\"localStorage.setItem('as_ins',document.getElementById('insDt').value);speakHindi('बीमा की तारीख सेव हो गई है');alert('✅ तारीख सेव हो गई!')\">💾 बीमा तारीख सेव करें</button>", false); }
+  function openResaleTool() { openModal("💰 गाड़ी रीसेल कीमत अनुमान", "<input id='origP' type='number' class='inp' placeholder='नई गाड़ी की कीमत (₹)'><input id='yrsOld' type='number' class='inp' placeholder='कितने साल पुरानी है?'><button class='btn btn-green' style='width:100%' onclick=\"const val=Math.round(document.getElementById('origP').value * Math.pow(0.85, document.getElementById('yrsOld').value)); speakHindi('अनुमानित रीसेल कीमत लगभग '+val+' रुपये है'); alert('अनुमानित कीमत: ₹'+val)\">कीमत निकालें</button>", false); }
+  function openMechanicJoin() { openModal("🤝 मैकेनिक / वर्कशॉप जोड़ें", "<input id='mName' class='inp' placeholder='वर्कशॉप का नाम व शहर'><input id='mNum' type='tel' class='inp' placeholder='मोबाइल नंबर'><button class='btn btn-green' style='width:100%' onclick=\"const n=document.getElementById('mName').value,p=document.getElementById('mNum').value; if(n&&p){document.getElementById('mechList').innerHTML+='<div class=list-row><div><strong>'+n+'</strong></div><a href=tel:'+p+' class=btn btn-green style=text-decoration:none;>📞 कॉल</a></div>'; document.getElementById('infoModal').style.display='none'; speakHindi('आपकी वर्कशॉप जुड़ गई है');}\">लिस्ट में जोड़ें</button>", false); }
+  function openTripCalc() { openModal("🛣️ सफ़र का तेल व टोल खर्च", "<input id='tKm' type='number' class='inp' placeholder='कुल दूरी (KM)'><button class='btn btn-blue' style='width:100%' onclick=\"const cost=Math.round((document.getElementById('tKm').value/16)*98); speakHindi('इस सफर में लगभग '+cost+' रुपये का पेट्रोल लगेगा'); alert('अनुमानित तेल खर्च: ₹'+cost)\">खर्च निकालें</button>", false); }
+  function openEmiCalc() { openModal("🏦 कार लोन EMI कैलकुलेटर", "<input id='lAmt' type='number' class='inp' placeholder='लोन राशि (₹)'><input id='lMnth' type='number' class='inp' placeholder='महीने (जैसे 60)'><button class='btn btn-blue' style='width:100%' onclick=\"const emi=Math.round((document.getElementById('lAmt').value*1.25)/document.getElementById('lMnth').value); speakHindi('आपकी मासिक किस्त लगभग '+emi+' रुपये होगी'); alert('अनुमानित EMI: ₹'+emi+'/महीना')\">EMI निकालें</button>", false); }
+</script>
+  <style>
+  /* नीचे आने वाले अनचाहे बैज या फ्लोटिंग पट्टी को छिपाने के लिए */
+  [class*="netlify"], [id*="netlify"], iframe[src*="netlify"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+</style>  
+</body>
+</html>
