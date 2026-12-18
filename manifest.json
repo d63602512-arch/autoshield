@@ -1,0 +1,15 @@
+{
+  "name": "AutoShield Global",
+  "short_name": "AutoShield",
+  "start_url": "/autoshield/",
+  "display": "standalone",
+  "background_color": "#0b132b",
+  "theme_color": "#0b132b",
+  "icons": [
+    {
+      "src": "AutoShield_Icon_Final.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
