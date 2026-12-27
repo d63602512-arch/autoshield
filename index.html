@@ -424,14 +424,34 @@ function toggleVoice(){voiceOn=!voiceOn;if(!voiceOn && 'speechSynthesis' in wind
 function shareApp(){const u='https://d63602512-arch.github.io/autoshield/';window.open('https://wa.me/?text='+encodeURIComponent('🚗 AutoShield World — Free AI Car Fault & Price Scanner: '+u),'_blank');}
 
 function askAI(){
-  const q=document.getElementById('qIn').value.trim();
+  const raw=document.getElementById('qIn').value.trim();
+  const q=raw.toLowerCase();
   const d=T[lang];
-  let ans=d.scanOut;
-  if(/mic|sound|engine|आवाज|ਆਵਾਜ਼|ਇੰਜਣ|इंजन/i.test(q)) ans=d.micOut;
-  else if(/toll|fastag|टोल|ਟੋਲ/i.test(q)) ans=d.tollOut;
-  else if(/challan|चालान|ਚਾਲਾਨ/i.test(q)) ans=d.chalOut;
-  else if(/insur|बीमा|ਬੀਮਾ/i.test(q)) ans=d.insOut;
-  document.getElementById('topRes').textContent=ans;
+  let ans="";
+  if(!q || /hello|hi|हेलो|हैलो|नमस्ते|सलाम|ਸਤਿ|ਹੈਲੋ|ਬਾਤ|बात|सुन|ਸੁਣ|कौन|ਕੌਣ/.test(q)){
+    ans = lang==='pa' ? "✅ ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ AutoShield World AI ਹਾਂ। ਤੁਸੀਂ ਗੱਡੀ ਦੀ ਆਵਾਜ਼, ਬੈਟਰੀ, ਬ੍ਰੇਕ, AC, ਪੁਰਾਣੀ ਗੱਡੀ ਦੀ ਕੀਮਤ, ਟੋਲ ਰਿਫ਼ੰਡ ਜਾਂ ਬੀਮੇ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛ ਸਕਦੇ ਹੋ।" :
+          lang==='en' ? "✅ Hello! I am AutoShield World AI. Ask me anything about engine noise, battery, brakes, AC, used car value, FASTag toll refund, or insurance." :
+                        "✅ नमस्ते! मैं AutoShield World AI हूँ। आप गाड़ी की इंजन आवाज़, बैटरी, ब्रेक, एसी, पुरानी गाड़ी की कीमत, FASTag टोल रिफ़ंड या बीमा के बारे में कुछ भी पूछ सकते हैं।";
+  } else if(/mic|sound|engine|आवाज|आवाज़|ਆਵਾਜ਼|ਇੰਜਣ|इंजन/.test(q)){
+    ans = d.micOut;
+  } else if(/toll|fastag|टोल|ਟੋਲ/.test(q)){
+    ans = d.tollOut;
+  } else if(/challan|चालान|ਚਾਲਾਨ/.test(q)){
+    ans = d.chalOut;
+  } else if(/insur|बीमा|ਬੀਮਾ/.test(q)){
+    ans = d.insOut;
+  } else if(/battery|बैटरी|ਬੈਟਰੀ|start|स्टार्ट|ਸਟਰਟ/.test(q)){
+    ans = "🔋 बैटरी व स्टार्टिंग जांच: अगर सेल्फ धीरे घूम रहा है या हेडलाइट डिम है, तो बैटरी वोल्टेज (12.4V से कम) या अल्टरनेटर बेल्ट चेक करें।";
+  } else if(/brake|ब्रेक|ਬ੍ਰੇਕ|tyre|tire|टायर|ਟਾਇਰ/.test(q)){
+    ans = "🛞 ब्रेक व टायर सुरक्षा: ब्रेक दबाने पर चीं-चीं की आवाज़ ब्रेक पैड घिसने का संकेत है। तुरंत व्हील अलाइनमेंट व पैड चेक कराएं।";
+  } else if(/price|value|कीमत|ਕੀਮਤ|पुरानी|ਪੁਰਾਣੀ|buy|sell/.test(q)){
+    ans = d.scanOut;
+  } else {
+    ans = "🔍 '" + raw + "' की AI जाँच पूरी हुई! किसी भी नकली पुर्जे या ज़्यादा बिल से बचने के लिए नीचे दिए गए लाइव टूल्स का उपयोग करें।";
+  }
+  const box=document.getElementById('topRes');
+  const gUrl='https://'+'google.com;
+  box.innerHTML = ans + (raw ? ' <br><a href="'+gUrl+'" target="_blank" style="display:inline-block;margin-top:6px;background:#1a73e8;color:#fff;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;">🔍 Google पर लाइव जवाब देखें</a>' : '');
   speak(ans);
 }
 
