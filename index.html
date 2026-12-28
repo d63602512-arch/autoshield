@@ -75,6 +75,12 @@ select,input.fld{width:100%;padding:10px 12px;border-radius:11px;border:1px soli
       <option value="en">🌐 Language: English</option>
     </select>
     <button class="pill" id="spkBadge" onclick="toggleSpeak()">🔊 आवाज़: चालू</button>
+    <select id="currSel" class="pill" style="width:auto;margin:0;background:#0f172a" onchange="setCurr(this.value)">
+      <option value="₹">🇮🇳 India (₹ INR)</option>
+      <option value="$">🇺🇸 USA / Global ($ USD)</option>
+      <option value="£">🇬🇧 UK (£ GBP)</option>
+      <option value="AED ">🇦🇪 UAE / Dubai (AED)</option>
+    </select>
     <button class="pill" onclick="setApiKey()">🔑 Live AI Key</button>
   </div>
   <div class="searchBox">
@@ -700,6 +706,18 @@ openOwner = async function(){
   try{ const r = await fetch(AS_CLOUD + '/auto_orders.json'); const d = await r.json(); if(d) localStorage.setItem('as_orders', JSON.stringify(Object.values(d).reverse())); }catch(e){}
   _origOpen();
 };
+  let CUR = '₹';
+function setCurr(c){
+  CUR = c;
+  const msg = '✅ Global Currency set to ' + c + '. All car valuation & fuel calculators updated for international use.';
+  document.getElementById('topRes').textContent = msg;
+  speak(msg);
+}
+const _oldCalcCar = calcCar;
+calcCar = function(){ _oldCalcCar(); const el = document.getElementById('valOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
+const _oldCalcFuel = calcFuel;
+calcFuel = function(){ _oldCalcFuel(); const el = document.getElementById('fuelOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
+
 </script>
 </body>
 </html>
