@@ -688,6 +688,18 @@ function approvePt(i){
   const pts = JSON.parse(localStorage.getItem('as_partners')||'[]');
   if(pts[i]){ pts[i].status='✅ Verified Active'; localStorage.setItem('as_partners', JSON.stringify(pts)); openOwner(); openOwner(); }
 }
+  const AS_CLOUD = 'https://' + 'workshop-command-default-rtdb' + '.firebaseio.com';
+const _origPlace = placeOrder;
+placeOrder = async function(){
+  _origPlace();
+  const list = JSON.parse(localStorage.getItem('as_orders')||'[]');
+  if(list[0]) try{ await fetch(AS_CLOUD + '/auto_orders.json', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(list[0])}); }catch(e){}
+};
+const _origOpen = openOwner;
+openOwner = async function(){
+  try{ const r = await fetch(AS_CLOUD + '/auto_orders.json'); const d = await r.json(); if(d) localStorage.setItem('as_orders', JSON.stringify(Object.values(d).reverse())); }catch(e){}
+  _origOpen();
+};
 </script>
 </body>
 </html>
