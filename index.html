@@ -718,7 +718,11 @@ const _oldCalcCar = calcCar;
 calcCar = function(){ _oldCalcCar(); const el = document.getElementById('valOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
 const _oldCalcFuel = calcFuel;
 calcFuel = function(){ _oldCalcFuel(); const el = document.getElementById('fuelOut'); if(CUR !== '₹') el.textContent = el.textContent.replace(/₹/g, CUR); };
-
+function shareApp(){
+  const link = 'https://' + 'd63602512-arch.github.io' + '/autoshield/';
+  const txt = encodeURIComponent('🚗 नकली स्पेयर पार्ट्स, इंजन आवाज़ X-Ray और सेकंड-हैंड गाड़ी ठगी इस मुफ़्त AI ऐप से जाँचें: ' + link);
+  window.open('https://' + 'api.whatsapp' + '.com/send?text=' + txt, '_blank');
+}
 </script>
 </body>
 </html>
