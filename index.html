@@ -701,6 +701,7 @@ placeOrder = async function(){
   _origPlace();
   const list = JSON.parse(localStorage.getItem('as_orders')||'[]');
   if(list[0]) try{ await fetch(AS_CLOUD + '/auto_orders.json', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(list[0])}); }catch(e){}
+  if(list[0]) logToSheet('Auto Order', list[0].cust || 'Customer', (list[0].part || 'Service') + ' (' + (list[0].city || 'City') + ')', list[0].price || 0, 'New Order');
 };
 const _origOpen = openOwner;
 openOwner = async function(){
@@ -722,6 +723,22 @@ function shareApp(){
   const link = 'https://' + 'd63602512-arch.github.io' + '/autoshield/';
   const txt = encodeURIComponent('🚗 नकली स्पेयर पार्ट्स, इंजन आवाज़ X-Ray और सेकंड-हैंड गाड़ी ठगी इस मुफ़्त AI ऐप से जाँचें: ' + link);
   window.open('https://' + 'api.whatsapp' + '.com/send?text=' + txt, '_blank');
+}
+  const SHEET_URL = 'https://' + 'script.google' + '.com/macros/s/AKfycbwqmFp83XinxqHKho4YI1uZrWjNpxxmx72zFefeF5-tk1qUvH9QgDRdknep33ADYJPWMQ/exec';
+function logToSheet(role, user, detail, total, status) {
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify({
+      time: new Date().toLocaleString('en-IN'),
+      app: 'AutoShield World',
+      role: role,
+      user: user,
+      detail: detail,
+      total: total,
+      status: status
+    })
+  });
 }
 </script>
 </body>
